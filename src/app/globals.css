@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/* ── Light theme (default) ── */
+:root,
+[data-theme="light"] {
+  --background: #f8f7f4;
+  --foreground: #0c0c10;
+  --card: #ffffff;
+  --card-hover: #f0eeea;
+  --border: #e2dfd8;
+  --border-subtle: #ece9e3;
+  --muted: #6b6878;
+  --accent: #ff2d6a;
+  --accent-secondary: #00c4e0;
+  --accent-tertiary: #b14aff;
+  --accent-lime: #9dcc00;
+  --accent-glow: rgba(255, 45, 106, 0.22);
+  --accent-glow-secondary: rgba(0, 196, 224, 0.18);
+  --success: #00b368;
+  --danger: #e8193a;
+  --warning: #ff6b00;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --mesh-1: rgba(255, 45, 106, 0.09);
+  --mesh-2: rgba(0, 196, 224, 0.07);
+  --mesh-3: rgba(177, 74, 255, 0.05);
+  --gradient-from: #ff2d6a;
+  --gradient-mid: #b14aff;
+  --gradient-to: #00c4e0;
+  --shadow-color: rgba(255, 45, 106, 0.12);
+}
+
+/* ── Dark theme ── */
+[data-theme="dark"] {
+  --background: #04040a;
+  --foreground: #f2f0ff;
+  --card: #0c0c14;
+  --card-hover: #14141f;
+  --border: #22222f;
+  --border-subtle: #18181f;
+  --muted: #7a7a94;
+  --accent: #ff4d6d;
+  --accent-secondary: #00f0ff;
+  --accent-tertiary: #c77dff;
+  --accent-lime: #ccff00;
+  --accent-glow: rgba(255, 77, 109, 0.28);
+  --accent-glow-secondary: rgba(0, 240, 255, 0.2);
+  --success: #3dffb8;
+  --danger: #ff3d5a;
+  --warning: #ff8c42;
+  --glass-bg: rgba(12, 12, 20, 0.78);
+  --mesh-1: rgba(255, 77, 109, 0.14);
+  --mesh-2: rgba(0, 240, 255, 0.1);
+  --mesh-3: rgba(199, 125, 255, 0.08);
+  --gradient-from: #ff4d6d;
+  --gradient-mid: #c77dff;
+  --gradient-to: #00f0ff;
+  --shadow-color: rgba(255, 77, 109, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-accent-lime: var(--accent-lime);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Backgrounds ── */
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse 70% 55% at 5% -10%, var(--mesh-1), transparent),
+    radial-gradient(ellipse 55% 45% at 95% 5%, var(--mesh-2), transparent),
+    radial-gradient(ellipse 40% 35% at 50% 100%, var(--mesh-3), transparent),
+    var(--background);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.glow-accent {
+  box-shadow:
+    0 0 60px var(--accent-glow),
+    0 0 120px var(--accent-glow-secondary);
+}
+
+.glow-border {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+/* ── Typography ── */
+.text-gradient {
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-mid), var(--gradient-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(90deg, var(--accent), var(--accent-lime));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Buttons & surfaces ── */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--gradient-from), var(--gradient-mid));
+  color: white;
+  box-shadow: 0 4px 24px var(--shadow-color);
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.08);
+}
+
+.surface-neon {
+  position: relative;
+  overflow: hidden;
+}
+
+.surface-neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    color-mix(in srgb, var(--accent-secondary) 6%, transparent)
+  );
+  pointer-events: none;
+}
+
+/* ── Logo wave animation ── */
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  transform-origin: bottom;
+  animation: wave-bar 1.2s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(1) { animation-delay: 0s; }
+.wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-secondary) 40%,
+    var(--accent-lime) 60%,
+    var(--accent) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ── Charts ── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border-subtle);
+}
+
+.recharts-text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+/* ── Active nav glow ── */
+.nav-active-glow {
+  box-shadow: inset 3px 0 0 var(--accent), 0 0 20px var(--accent-glow);
+}
